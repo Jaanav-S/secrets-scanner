@@ -59,3 +59,23 @@ def looks_random(candidate):
     hex_only = re.fullmatch(r"[0-9a-fA-F]+", candidate) is not None
     threshold = 3.0 if hex_only else 4.5
     return has_mix and shannon_entropy(candidate) >= threshold
+
+
+def scan_text(text, path="<text>"):
+    findings = []
+    for number, line in enumerate(text.splitlines(), 1):
+        if ALLOW_MARKER in line:
+            continue
+        flagged = set()
+        for rule, description, pattern in RULES:
+            for match in pattern.finditer(line):
+                value = match.group(1) if match.groups() else match.group(0)
+                if rule == "generic-secret" and PLACEHOLDERS.search(value):
+                    continue
+                findings.append(Finding(path, number, rule, description, redact(value)))
+                flagged.add(value)
+        for match in QUOTED.finditer(line):
+            value = match.group(1)
+            if value not in flagged and not any(value in f for f in flagged) and looks_random(value):
+                findings.append(Finding(path, number, "high-entropy", "Random-looking string", redact(value)))
+    return findings
