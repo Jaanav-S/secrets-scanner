@@ -21,3 +21,9 @@ RULES = [
     ("generic-secret", "Hard-coded secret", re.compile(
         r"""(?i)(?:\b|_)(?:password|passwd|pwd|secret|api[_-]?key|access[_-]?token|auth[_-]?token)\b\s*[:=]\s*['"]([^'"\s]{8,})['"]""")),
 ]
+
+QUOTED = re.compile(r"""['"]([A-Za-z0-9+/=_\-]{24,})['"]""")
+PLACEHOLDERS = re.compile(r"(?i)(example|changeme|your[_-]|xxxx|dummy|placeholder|\$\{|<.*>)")
+SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build"}
+MAX_BYTES = 2_000_000
+ALLOW_MARKER = "leakscan:allow"
