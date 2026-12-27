@@ -36,3 +36,11 @@ class Finding:
     rule: str
     description: str
     match: str
+
+
+def shannon_entropy(text):
+    """Bits per character; random base64 is around 6, English words around 3-4."""
+    if not text:
+        return 0.0
+    counts = Counter(text)
+    return -sum(n / len(text) * math.log2(n / len(text)) for n in counts.values())
