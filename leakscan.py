@@ -79,3 +79,8 @@ def scan_text(text, path="<text>"):
             if value not in flagged and not any(value in f for f in flagged) and looks_random(value):
                 findings.append(Finding(path, number, "high-entropy", "Random-looking string", redact(value)))
     return findings
+
+
+def is_binary(path):
+    with open(path, "rb") as fh:
+        return b"\0" in fh.read(4096)
