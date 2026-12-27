@@ -50,3 +50,12 @@ def redact(secret):
     if len(secret) <= 8:
         return "*" * len(secret)
     return secret[:4] + "*" * (len(secret) - 8) + secret[-4:]
+
+
+def looks_random(candidate):
+    if PLACEHOLDERS.search(candidate) or candidate.isdigit():
+        return False
+    has_mix = sum(bool(re.search(p, candidate)) for p in ("[a-z]", "[A-Z]", "[0-9]")) >= 2
+    hex_only = re.fullmatch(r"[0-9a-fA-F]+", candidate) is not None
+    threshold = 3.0 if hex_only else 4.5
+    return has_mix and shannon_entropy(candidate) >= threshold
