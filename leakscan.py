@@ -44,3 +44,9 @@ def shannon_entropy(text):
         return 0.0
     counts = Counter(text)
     return -sum(n / len(text) * math.log2(n / len(text)) for n in counts.values())
+
+
+def redact(secret):
+    if len(secret) <= 8:
+        return "*" * len(secret)
+    return secret[:4] + "*" * (len(secret) - 8) + secret[-4:]
