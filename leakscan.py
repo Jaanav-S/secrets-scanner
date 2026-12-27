@@ -27,3 +27,12 @@ PLACEHOLDERS = re.compile(r"(?i)(example|changeme|your[_-]|xxxx|dummy|placeholde
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "dist", "build"}
 MAX_BYTES = 2_000_000
 ALLOW_MARKER = "leakscan:allow"
+
+
+@dataclass
+class Finding:
+    path: str
+    line: int
+    rule: str
+    description: str
+    match: str
