@@ -14,3 +14,11 @@ def rules(text):
 
 def test_aws_key():
     assert rules(f'aws_key_id = "{AWS}"')[0] == "aws-access-key"
+
+
+def test_github_token():
+    assert "github-token" in rules(f"TOKEN={GITHUB}")
+
+
+def test_private_key_block():
+    assert rules(PEM) == ["private-key"]
