@@ -7,3 +7,9 @@ files=$(git diff --cached --name-only --diff-filter=ACM)
 
 echo "$files" | python3 "$(git rev-parse --show-toplevel)/leakscan.py" --stdin-paths
 status=$?
+
+if [ $status -ne 0 ]; then
+    echo ""
+    echo "Commit blocked by leakscan. Use 'git commit --no-verify' only if you're sure."
+fi
+exit $status
