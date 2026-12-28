@@ -27,3 +27,8 @@ def test_private_key_block():
 def test_generic_secret_assignment():
     assert rules('db_password = "s3cr3t-Pa55w0rd"') == ["generic-secret"]
     assert rules("api_key: 'Zx81kd02mmq'") == ["generic-secret"]
+
+
+def test_placeholders_are_ignored():
+    assert rules('password = "changeme123"') == []
+    assert rules('api_key = "your-api-key-here"') == []
