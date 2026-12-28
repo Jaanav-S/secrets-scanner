@@ -1,0 +1,3 @@
+#!/bin/sh
+# Git pre-commit hook: block commits that contain likely secrets.
+# Install: cp pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
