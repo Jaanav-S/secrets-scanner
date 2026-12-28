@@ -22,3 +22,8 @@ def test_github_token():
 
 def test_private_key_block():
     assert rules(PEM) == ["private-key"]
+
+
+def test_generic_secret_assignment():
+    assert rules('db_password = "s3cr3t-Pa55w0rd"') == ["generic-secret"]
+    assert rules("api_key: 'Zx81kd02mmq'") == ["generic-secret"]
