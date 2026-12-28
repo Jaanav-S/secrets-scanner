@@ -6,3 +6,11 @@ AWS = "AKIA" + "Q3EGRZ7XN2" + "BTLP4K"
 GITHUB = "ghp" + "_" + "aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3z" + "Ab"
 PEM = "-----BEGIN " + "RSA PRIVATE KEY-----"
 RANDOM = "q7Ve" + "Lz9Rk2Pw8Xt4Nm6Bc1Hy5Jd3Gf0Sa"
+
+
+def rules(text):
+    return [f.rule for f in ls.scan_text(text)]
+
+
+def test_aws_key():
+    assert rules(f'aws_key_id = "{AWS}"')[0] == "aws-access-key"
