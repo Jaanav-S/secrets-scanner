@@ -129,3 +129,23 @@ def format_findings(findings):
     lines.append(f"\n{len(findings)} potential secret(s). Remove them, rotate any real ones, "
                  f"or mark false positives with '{ALLOW_MARKER}'.")
     return "\n".join(lines)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Find leaked credentials in files.")
+    parser.add_argument("paths", nargs="*", default=["."])
+    parser.add_argument("--stdin-paths", action="store_true", help="read file paths from stdin")
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args(argv)
+
+    paths = [l.strip() for l in sys.stdin if l.strip()] if args.stdin_paths else args.paths
+    findings = scan_paths(paths, load_ignore("."))
+    if args.json:
+        print(json.dumps([asdict(f) for f in findings], indent=2))
+    else:
+        print(format_findings(findings))
+    return 1 if findings else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
