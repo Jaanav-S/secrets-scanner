@@ -120,3 +120,12 @@ def scan_paths(paths, ignore=()):
             continue
         findings.extend(scan_text(text, rel))
     return findings
+
+
+def format_findings(findings):
+    if not findings:
+        return "No secrets found."
+    lines = [f"{f.path}:{f.line}: [{f.rule}] {f.description}: {f.match}" for f in findings]
+    lines.append(f"\n{len(findings)} potential secret(s). Remove them, rotate any real ones, "
+                 f"or mark false positives with '{ALLOW_MARKER}'.")
+    return "\n".join(lines)
