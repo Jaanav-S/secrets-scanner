@@ -92,3 +92,15 @@ def load_ignore(root):
         return []
     lines = path.read_text(encoding="utf-8").splitlines()
     return [l.strip() for l in lines if l.strip() and not l.startswith("#")]
+
+
+def iter_files(paths):
+    for raw in paths:
+        path = Path(raw)
+        if path.is_file():
+            yield path
+        elif path.is_dir():
+            for dirpath, dirnames, filenames in os.walk(path):
+                dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+                for name in sorted(filenames):
+                    yield Path(dirpath) / name
