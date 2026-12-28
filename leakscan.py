@@ -104,3 +104,19 @@ def iter_files(paths):
                 dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
                 for name in sorted(filenames):
                     yield Path(dirpath) / name
+
+
+def scan_paths(paths, ignore=()):
+    findings = []
+    for path in iter_files(paths):
+        rel = path.as_posix()
+        if any(fnmatch.fnmatch(rel, p) or fnmatch.fnmatch(path.name, p) for p in ignore):
+            continue
+        try:
+            if path.stat().st_size > MAX_BYTES or is_binary(path):
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        findings.extend(scan_text(text, rel))
+    return findings
