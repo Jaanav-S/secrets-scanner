@@ -84,3 +84,11 @@ def scan_text(text, path="<text>"):
 def is_binary(path):
     with open(path, "rb") as fh:
         return b"\0" in fh.read(4096)
+
+
+def load_ignore(root):
+    path = Path(root) / ".leakscanignore"
+    if not path.exists():
+        return []
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return [l.strip() for l in lines if l.strip() and not l.startswith("#")]
