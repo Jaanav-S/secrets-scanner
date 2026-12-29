@@ -23,3 +23,18 @@ chmod +x .git/hooks/pre-commit
 ```
 
 The hook scans only the files staged for the commit.
+
+## Rules
+
+| Rule | Looks for |
+|---|---|
+| `aws-access-key` | AWS access key IDs |
+| `github-token` | GitHub personal access and app tokens |
+| `slack-token` | Slack bot and user tokens |
+| `stripe-live-key` | Stripe live secret keys |
+| `google-api-key` | Google API keys |
+| `private-key` | PEM private key blocks |
+| `generic-secret` | `password = "..."`, `api_key: "..."` and similar |
+| `high-entropy` | Long quoted strings that look random |
+
+Matches are always printed redacted.
