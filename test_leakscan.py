@@ -32,3 +32,12 @@ def test_generic_secret_assignment():
 def test_placeholders_are_ignored():
     assert rules('password = "changeme123"') == []
     assert rules('api_key = "your-api-key-here"') == []
+
+
+def test_high_entropy_string():
+    assert rules(f'session = "{RANDOM}"') == ["high-entropy"]
+
+
+def test_ordinary_strings_are_not_flagged():
+    assert rules('message = "the quick brown fox jumps over the lazy dog"') == []
+    assert rules('path = "src/components/navigation/sidebar.tsx"') == []
