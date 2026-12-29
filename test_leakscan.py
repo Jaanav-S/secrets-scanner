@@ -55,3 +55,12 @@ def test_matches_are_redacted():
 def test_entropy_values():
     assert ls.shannon_entropy("aaaa") == 0
     assert ls.shannon_entropy(RANDOM) > 4.5
+
+
+def test_scan_paths_skips_binary_and_ignored(tmp_path):
+    (tmp_path / "app.py").write_text(f'KEY = "{AWS}"\n')
+    (tmp_path / "blob.bin").write_bytes(b"\0" + AWS.encode())
+    (tmp_path / "fixtures").mkdir()
+    (tmp_path / "fixtures" / "fake.env").write_text(f"KEY={AWS}\n")
+    findings = ls.scan_paths([tmp_path], ignore=["*/fixtures/*"])
+    assert [f.path.endswith("app.py") for f in findings] == [True]
