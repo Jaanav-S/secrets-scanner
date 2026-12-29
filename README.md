@@ -14,3 +14,12 @@ git diff --cached --name-only | python leakscan.py --stdin-paths
 ```
 
 Exits with status 1 when anything is found.
+
+## Pre-commit hook
+
+```
+cp pre-commit .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
+```
+
+The hook scans only the files staged for the commit.
