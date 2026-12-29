@@ -38,3 +38,8 @@ The hook scans only the files staged for the commit.
 | `high-entropy` | Long quoted strings that look random |
 
 Matches are always printed redacted.
+
+## Suppressing false positives
+
+- Put `leakscan:allow` in a comment on the line.
+- List path patterns in a `.leakscanignore` file, one per line.
