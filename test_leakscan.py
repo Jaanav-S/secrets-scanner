@@ -50,3 +50,8 @@ def test_allow_marker():
 def test_matches_are_redacted():
     finding = ls.scan_text(f'k = "{AWS}"')[0]
     assert AWS not in finding.match and finding.match.startswith("AKIA")
+
+
+def test_entropy_values():
+    assert ls.shannon_entropy("aaaa") == 0
+    assert ls.shannon_entropy(RANDOM) > 4.5
