@@ -41,3 +41,12 @@ def test_high_entropy_string():
 def test_ordinary_strings_are_not_flagged():
     assert rules('message = "the quick brown fox jumps over the lazy dog"') == []
     assert rules('path = "src/components/navigation/sidebar.tsx"') == []
+
+
+def test_allow_marker():
+    assert rules(f'key = "{AWS}"  # leakscan:allow') == []
+
+
+def test_matches_are_redacted():
+    finding = ls.scan_text(f'k = "{AWS}"')[0]
+    assert AWS not in finding.match and finding.match.startswith("AKIA")
