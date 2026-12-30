@@ -43,3 +43,9 @@ Matches are always printed redacted.
 
 - Put `leakscan:allow` in a comment on the line.
 - List path patterns in a `.leakscanignore` file, one per line.
+
+## Tests
+
+```
+python -m pytest
+```
